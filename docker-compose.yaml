@@ -3,10 +3,20 @@ services:
     build: ./backend
     ports:
       - "8000:8000"
+    env_file:
+      - ./backend/.env
     volumes:
       - ./backend/src:/app/src
       - ./backend/tests:/app/tests
       - chroma_data:/app/chroma
+
+      # Mount Google Cloud credentials
+      - ${HOME}/.config/gcloud/application_default_credentials.json:/app/adc.json:ro
+
+    environment:
+      GOOGLE_APPLICATION_CREDENTIALS: /app/adc.json
+      GOOGLE_CLOUD_PROJECT: slt-prior-development
+
     depends_on:
       - chroma
 
