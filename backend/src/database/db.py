@@ -9,21 +9,27 @@ import logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
-# Load environment variables from .env
-dotenv_path = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../.env"))
-if not os.path.exists(dotenv_path):
-    logger.error(f"❌ ERROR: .env file not found at {dotenv_path}")
+# Load local .env if available.
+# Docker compose supplies environment variables directly.
+dotenv_path = os.path.abspath(
+    os.path.join(os.path.dirname(__file__), "../../.env")
+    )
+
+if os.path.isfile(dotenv_path):
+    load_dotenv(dotenv_path, override=False)
+    logger.info("Local .env configuration loaded.")
 else:
-    load_dotenv(dotenv_path)
-    logger.info(f"✅ .env loaded from: {dotenv_path}")
+    logger.info("Using environment variables provided by the runtime.")
 
 # Get MongoDB URI
 MONGO_URI = os.getenv("MONGO_URI")
 
 if not MONGO_URI:
-    raise ValueError("❌ ERROR: MONGO_URI is not set in .env file!")
+    raise ValueError(
+        "MONGO_URI is not configured in the application environment."
+        )
 
-logger.info(f"Loaded MONGO_URI: {MONGO_URI}")
+logger.info("MongoDB connection URI loaded successfully.")
 
 # Database connection
 client = None

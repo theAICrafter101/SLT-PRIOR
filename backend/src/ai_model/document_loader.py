@@ -6,7 +6,10 @@ from langchain_core.documents import Document
 
 def download_pdfs_from_bucket(bucket_name: str) -> List[Document]:
     """
-    Lataa kaikki PDF-tiedostot GCS-bucketista ja palauttaa niiden dokumentit listana (yksi elementti per PDF).
+    Download all PDF files from a Google Cloud Storage bucket.
+
+    Extract text from each page and return a list of LangChain
+    Document objects, one per page containing extractable text.
     """
     storage_client = storage.Client()
     bucket = storage_client.bucket(bucket_name)
@@ -18,7 +21,7 @@ def download_pdfs_from_bucket(bucket_name: str) -> List[Document]:
         if not blob.name.endswith(".pdf"):
             continue
 
-        print(f"Ladataan {blob.name} bucketista {bucket_name}...")
+        print(f"Downloading {blob.name} from bucket {bucket_name}...")
         pdf_stream = io.BytesIO()
         blob.download_to_file(pdf_stream)
         pdf_stream.seek(0)
@@ -41,5 +44,5 @@ def download_pdfs_from_bucket(bucket_name: str) -> List[Document]:
                 )
             )
 
-    print(f"Ladattu {len(documents)} sivudokumenttia bucketista {bucket_name}.")
+    print(f"Loaded {len(documents)} page documents from bucket {bucket_name}.")
     return documents

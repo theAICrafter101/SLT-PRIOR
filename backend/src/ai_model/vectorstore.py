@@ -5,14 +5,14 @@ import os
 
 def initialize_vectorstore(embeddings, persist_directory, bucket_name):
     if os.path.exists(persist_directory + "/chroma.sqlite3"):
-        print("Käytetään aiemmin prosessoitua dataa...")
+        print("Using previously processed vector store data...")
         vectorstore = Chroma(
             persist_directory=persist_directory,
             embedding_function=embeddings
         )
     else:
-        # Ladataan PDF:t GCS:stä
-        print("Ladataan ja prosessoidaan kaikki PDF-tiedostot bucketista...")
+        # Download PDFs from Google Cloud Storage
+        print("Downloading and processing all PDF files from the bucket...")
 
         page_docs = download_pdfs_from_bucket(bucket_name)
 

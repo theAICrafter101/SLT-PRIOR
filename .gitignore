@@ -40,4 +40,5 @@ db_cache/
 chroma_db/
 
 #cloud_storage_key
-cloud_storage_key.json
+backend/cloud_storage_key.json
+backend/.env
